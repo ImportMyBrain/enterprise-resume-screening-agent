@@ -1,0 +1,15 @@
+# 环境变量与本地密钥
+.env
+
+# Python 缓存与构建产物
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# 本地数据库与运行时文件
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+demo_resumes/
