@@ -53,6 +53,7 @@ uvicorn main:app --reload --port 8000
 ├── main.py               # FastAPI 服务接口与 Swagger 文档定义
 ├── demo.py               # 一键生成虚构简历并跑通全流程的验收脚本
 ├── demo_resumes/         # 运行 demo.py 后生成的虚构测试简历目录
+├── 测试报告.md           # 本地全链路与样例简历实测报告
 └── README.md             # 项目说明文档
 ```
 
@@ -116,3 +117,9 @@ uvicorn main:app --reload --port 8000
 3. **未接入实时 MySQL 连接驱动**：本地直接运行使用内置 `sqlite3`；`schema.sql` 提供了生产环境 MySQL 8.0 建表脚本，实际迁移到 MySQL 时需补充 SQLAlchemy/PyMySQL 适配层。
 4. **未包含批量异步队列与压测报告**：当前为单请求同步/异步接口处理，未引入 Celery/Redis 任务队列，也未进行并发性能压测。
 5. **未做多租户鉴权与简历原件对象存储**：当前接口无登录认证，简历原文保存于数据库 `raw_text` 字段，未接入 MinIO/OSS 等外部存储。
+
+---
+
+## 6. 实测报告
+
+完整的本地端到端演示、FastAPI 接口回归与虚构样例实跑明细请见：[测试报告.md](./测试报告.md)。
